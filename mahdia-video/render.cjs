@@ -12,7 +12,7 @@ const path = require('path'); const fs = require('fs');
   if (times.length) {
     for (const t of times) { await pg.evaluate(t => render(t), +t); await pg.screenshot({ path: `${out}/t${t}.png` }); }
   } else {
-    const N = 45 * +fps;
+    const N = 48 * +fps;
     for (let i = +w; i < N; i += +nw) {
       await pg.evaluate(t => render(t), i / +fps);
       await pg.screenshot({ path: `${out}/f${String(i).padStart(5,'0')}.png` });

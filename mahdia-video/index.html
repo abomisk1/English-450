@@ -190,8 +190,8 @@ const $=id=>document.getElementById(id);
 function pop(el,t,s,d=.7,dy=50){const k=eo(P(t,s,d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dy}px)`}
 function scaleIn(el,t,s,d=.7){const k=eb(P(t,s,d));el.style.opacity=clamp(P(t,s,.3));el.style.transform=`scale(${.6+.4*k})`}
 function hide(el){el.style.opacity=0}
-const scenes=[['s1',0,6],['s2',6,15],['s3',15,24],['s4',24,34],['s5',34,40],['s6',40,43.5],['s7',43.5,45]];
-function sceneOp(t,a,b){const i=a<=0?1:clamp((t-(a-.3))/.6),o=b>=45?1:clamp((b+.3-t)/.6);return eio(Math.min(i,o))}
+const scenes=[['s1',0,6],['s2',6,15],['s3',15,24],['s4',24,34],['s5',34,40],['s6',40,45.5],['s7',45.5,48]];
+function sceneOp(t,a,b){const i=a<=0?1:clamp((t-(a-.3))/.6),o=b>=48?1:clamp((b+.3-t)/.6);return eio(Math.min(i,o))}
 
 function scaleSVG(theta,names,vals,eq,uid){
   const px=500,py=110,L=300,r=theta*Math.PI/180;
@@ -224,7 +224,7 @@ function render(t){
   $('glow2').style.transform=`translate(${-100+140*Math.cos(t/6)}px,${1100+160*Math.sin(t/3.5)}px)`;
   $('grid').style.transform=`translateY(${(t*6)%90}px)`;
   for(const [id,a,b] of scenes){const o=sceneOp(t,a,b),el=$(id);el.style.opacity=o;el.style.display=o<=0?'none':'block';
-    const out=b<45?P(t,b-.3,.6):0;el.style.transform=`translateY(${-30*eio(out)}px)`;}
+    const out=b<48?P(t,b-.3,.6):0;el.style.transform=`translateY(${-30*eio(out)}px)`;}
 
   // ===== 1 =====
   {const k=eio(P(t,1.9,.9));
@@ -311,12 +311,12 @@ function render(t){
    $('s6plus').style.opacity=eo(P(t,40.6,.4));
    $('s6n1').textContent=Math.round(10*eo(P(t,40.3,.8)));
    $('s6n2').textContent=Math.round(4*eo(P(t,40.6,.8)));
-   pop($('s6n_a'),t,40.9,.6,40);pop($('s6n_b'),t,41.5,.6,40);}
+   pop($('s6n_a'),t,40.9,.6,40);pop($('s6n_b'),t,42.3,.6,40);}
 
   // ===== 7 =====
-  {pop($('s7a'),t,43.8,.7);
-   $('s7l').style.width=(600*eo(P(t,44.0,.6)))+'px';$('s7l').style.right=(240+300*(1-eo(P(t,44.0,.6))))+'px';
-   pop($('s7b'),t,44.2,.6,30);}
+  {pop($('s7a'),t,46.0,.7);
+   $('s7l').style.width=(600*eo(P(t,46.2,.6)))+'px';$('s7l').style.right=(240+300*(1-eo(P(t,46.2,.6))))+'px';
+   pop($('s7b'),t,46.4,.6,30);}
 }
 window.render=render;
 </script>
