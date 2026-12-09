@@ -27,7 +27,7 @@ export const groundShadow = (k: number) =>
   `<ellipse cx="${O[0]}" cy="${O[1] + 170}" rx="470" ry="150" fill="rgba(0,0,0,.28)" opacity="${k}"/>`;
 
 /** مبنى مصمت: h الارتفاع، det ظهور التفاصيل، hlA إبراز الشقق، hlS إبراز المحلات */
-export function building(h: number, det: number, hlA: number, hlS: number) {
+export function building(h: number, det: number, hlA: number, hlS: number, bays: number[][] = [[0.07, 0.46], [0.54, 0.93]]) {
   let s = plinth(1);
   s += poly([Pt(0, 1, 0), Pt(1, 1, 0), Pt(1, 1, h), Pt(0, 1, h)], `fill="#E3EAF6" ${ST}`);
   s += poly([Pt(1, 1, 0), Pt(1, 0, 0), Pt(1, 0, h), Pt(1, 1, h)], `fill="#BF9630" ${ST}`);
@@ -52,7 +52,7 @@ export function building(h: number, det: number, hlA: number, hlS: number) {
       const sc = mix('#2C5AA8', '#FFF3C4', hlS);
       const aw = mix('#F4D983', '#FFFFFF', hlS * 0.5);
       const w = `stroke="#0A1830" stroke-width="3"`;
-      for (const [a, b] of [[0.07, 0.46], [0.54, 0.93]]) {
+      for (const [a, b] of bays) {
         s += poly(lq(a, b, 12, 68), `fill="${sc}" opacity="${k}" ${w}`);
         s += poly(lq(a, b, 68, 86), `fill="${aw}" opacity="${k}" ${w}`);
         s += poly(rq(a, b, 12, 68), `fill="${sc}" opacity="${k}" ${w}`);
