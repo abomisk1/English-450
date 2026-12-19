@@ -128,7 +128,7 @@ const S2: React.FC<{t: number}> = ({t}) => {
     {card('right', k1, 'land', 'مالك الأرض', <>يقدّم <Gold>الأرض</Gold> حصةً عينية</>)}
     {card('left', k2, 'build', 'المطور', <>يقدّم <Gold>تنفيذ المشروع</Gold> وتمويله وإدارته</>)}
     <Svg16 html={arrows} />
-    <div style={A({left: 360, right: 360, top: 830, height: 150, borderRadius: 40, background: 'linear-gradient(160deg,rgba(226,185,75,.22),rgba(226,185,75,.06))', border: `3px solid ${GOLD}`, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 50, fontWeight: 700, lineHeight: 1.35, ...fade(bn, 40)})}>
+    <div style={A({left: 240, right: 240, top: 840, height: 130, borderRadius: 40, background: 'linear-gradient(160deg,rgba(226,185,75,.22),rgba(226,185,75,.06))', border: `3px solid ${GOLD}`, textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 48, fontWeight: 700, lineHeight: 1.35, ...fade(bn, 40)})}>
       <div>يقتسمان ما ينشأ عن المشروع من <Gold>ربح أو خسارة</Gold> مناصفة</div>
     </div>
   </>;
