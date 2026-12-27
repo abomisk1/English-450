@@ -1060,9 +1060,12 @@ p {
 }
 
 /* الخيار المحدَّد أثناء الاختبار (قبل الكشف عن الصحّة) */
+/* حالة «الخيار المحدَّد» في الاختبار: محايدة عمدًا (رمادية) حتى لا تُفهم كإجابة صحيحة —
+   فالاختبار لا يكشف الصحيح إلا في شاشة النتيجة. (الأخضر/الأحمر مخصّصان لتغذية جلسة التعلّم.) */
 .option.is-selected {
-  border-color: var(--c-primary);
-  background: var(--c-primary-soft);
+  border-color: var(--c-text-soft);
+  background: var(--c-surface-2);
+  font-weight: 800;
 }
 
 .quiz__counter {
